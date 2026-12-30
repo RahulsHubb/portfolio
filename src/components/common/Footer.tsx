@@ -1,51 +1,40 @@
-import {
-  Mail,
-  ArrowUp,
-  LineSquiggle,
-  GitBranch,
-} from "lucide-react";
+import { Mail, ArrowUp, LineSquiggle, GitBranch } from "lucide-react";
 import { SOCIAL_MEDIA } from "../../data/projects";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border-primary bg-bg-primary">
+    <footer className="bg-bg-secondary">
       <div className="mx-auto max-w-7xl px-6 py-12 lg:px-8">
-        <div className="flex flex-col gap-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-center sm:justify-between">
           {/* Brand */}
           <div>
             <a
               href={SOCIAL_MEDIA.LINKED_IN}
-              className="text-lg font-bold tracking-tight text-text-primary"
+              target="_blank"
+              rel="noreferrer"
+              className="font-display text-xl font-bold uppercase tracking-tight text-text-primary"
             >
-              Rahul<span className="text-brand-primary">.</span>
+              Rahul
+              <span className="ml-0.5 inline-block h-2.5 w-2.5 bg-brand-primary" />
             </a>
 
-            <p className="mt-2 text-sm text-text-muted">
+            <p className="mt-2 font-mono text-xs uppercase tracking-wider text-text-muted">
               Frontend Engineer building scalable web experiences.
             </p>
           </div>
 
           {/* Social Links */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <a
               href={SOCIAL_MEDIA.GIT}
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
-              className="
-                rounded-lg
-                border border-border-primary
-                bg-bg-card
-                p-2.5
-                text-text-muted
-                transition-all duration-300
-                hover:border-brand-primary
-                hover:text-brand-primary
-              "
+              className="flex h-10 w-10 items-center justify-center border-2 border-border-primary bg-bg-card text-text-primary brutal-shadow-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-primary hover:text-brand-ink"
             >
-              <GitBranch size={18} />
+              <GitBranch size={17} />
             </a>
 
             <a
@@ -53,72 +42,39 @@ const Footer = () => {
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
-              className="
-                rounded-lg
-                border border-border-primary
-                bg-bg-card
-                p-2.5
-                text-text-muted
-                transition-all duration-300
-                hover:border-brand-primary
-                hover:text-brand-primary
-              "
+              className="flex h-10 w-10 items-center justify-center border-2 border-border-primary bg-bg-card text-text-primary brutal-shadow-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-primary hover:text-brand-ink"
             >
-              <LineSquiggle size={18} />
+              <LineSquiggle size={17} />
             </a>
 
             <a
               href={`mailto:${SOCIAL_MEDIA.MAIL}`}
               aria-label="Email"
-              className="
-                rounded-lg
-                border border-border-primary
-                bg-bg-card
-                p-2.5
-                text-text-muted
-                transition-all duration-300
-                hover:border-brand-primary
-                hover:text-brand-primary
-              "
+              className="flex h-10 w-10 items-center justify-center border-2 border-border-primary bg-bg-card text-text-primary brutal-shadow-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-brand-primary hover:text-brand-ink"
             >
-              <Mail size={18} />
+              <Mail size={17} />
             </a>
 
             <a
-              href="#"
+              href="#top"
               aria-label="Back to top"
-              className="
-                ml-2
-                rounded-lg
-                border border-border-primary
-                bg-bg-card
-                p-2.5
-                text-text-muted
-                transition-all duration-300
-                hover:border-brand-primary
-                hover:text-brand-primary
-              "
+              className="ml-2 flex h-10 w-10 items-center justify-center border-2 border-border-primary bg-brand-primary text-brand-ink brutal-shadow-sm transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5"
             >
-              <ArrowUp size={18} />
+              <ArrowUp size={17} />
             </a>
           </div>
         </div>
 
         {/* Bottom */}
-        <div className="mt-10 flex flex-col gap-3 border-t border-border-primary pt-6 text-sm sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-text-subtle">
+        <div className="mt-10 flex flex-col gap-3 border-t-2 border-border-primary pt-6 font-mono text-xs uppercase tracking-wider sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-text-muted">
             © {currentYear} Rahul Dewal. All rights reserved.
           </p>
 
-          <p className="text-text-subtle">
+          <p className="text-text-muted">
             Built with{" "}
-            <span className="text-text-secondary">
-              React
-            </span>{" "}
-            +{" "}
-            <span className="text-text-secondary">
-              TypeScript
-            </span>
+            <span className="font-bold text-text-primary">React</span> +{" "}
+            <span className="font-bold text-text-primary">TypeScript</span>
           </p>
         </div>
       </div>

@@ -2,38 +2,45 @@ import { motion } from "framer-motion";
 import type { ProjectCardProps } from "../../types/projectTypes";
 import { ArrowUpRight, GitBranch } from "lucide-react";
 
-
-export const ProjectCard = ({
-  project,
-  index,
-}: ProjectCardProps) => {
+export const ProjectCard = ({ project, index }: ProjectCardProps) => {
   const reversed = index % 2 !== 0;
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 0.7 }}
+      transition={{ duration: 0.5 }}
       className={`
         grid items-center gap-10
-        lg:grid-cols-2
+        lg:grid-cols-2 lg:gap-12
         ${reversed ? "lg:[&>*:first-child]:order-2" : ""}
       `}
     >
-      {/* Image */}
+      {/* Image Frame */}
       <div className="group relative">
-        <div className="absolute -inset-3 rounded-3xl bg-brand-primary/5 blur-2xl transition-opacity duration-500 group-hover:bg-brand-primary/10" />
+        <div className="border-2 border-border-primary bg-bg-card brutal-shadow-lg transition-transform duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5">
+          {/* Swiss Browser Bar */}
+          <div className="flex items-center justify-between border-b-2 border-border-primary bg-bg-secondary px-4 py-2.5">
+            <div className="flex items-center gap-1.5">
+              <span className="h-2.5 w-2.5 border border-border-primary bg-brand-primary" />
+              <span className="h-2.5 w-2.5 border border-border-primary bg-bg-card" />
+              <span className="h-2.5 w-2.5 border border-border-primary bg-bg-card" />
+            </div>
 
-        <div className="relative overflow-hidden rounded-3xl border border-border-primary bg-bg-card">
-          <div className="aspect-[16/10] overflow-hidden">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-text-muted">
+              CASE // 0{index + 1}
+            </span>
+          </div>
+
+          <div className="aspect-[16/10] overflow-hidden bg-bg-elevated">
             <img
               src={project.image}
               alt={`${project.title} project`}
               className="
                 h-full w-full object-cover
-                transition-transform duration-700
-                group-hover:scale-105
+                transition-transform duration-500
+                group-hover:scale-[1.03]
               "
             />
           </div>
@@ -42,44 +49,38 @@ export const ProjectCard = ({
 
       {/* Content */}
       <div>
-        <p className="text-sm font-medium text-brand-primary">
+        <div className="inline-flex items-center gap-2 border-2 border-border-primary bg-bg-card px-3 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-text-primary">
+          <span className="h-2 w-2 bg-brand-primary" />
           {project.category}
-        </p>
+        </div>
 
-        <h3 className="mt-3 text-3xl font-bold text-text-primary">
+        <h3 className="mt-4 font-display text-3xl font-bold uppercase tracking-tight text-text-primary sm:text-4xl">
           {project.title}
         </h3>
 
-        <p className="mt-5 leading-7 text-text-muted">
+        <p className="mt-4 leading-7 text-text-secondary">
           {project.description}
         </p>
 
         {/* Highlights */}
-        <ul className="mt-6 space-y-3">
+        <ul className="mt-6 space-y-2.5 border-l-2 border-border-primary pl-4">
           {project.highlights.map((highlight) => (
             <li
               key={highlight}
-              className="flex items-start gap-3 text-sm text-text-secondary"
+              className="flex items-start gap-2.5 text-sm text-text-secondary"
             >
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-primary" />
-
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-brand-primary" />
               {highlight}
             </li>
           ))}
         </ul>
 
         {/* Technologies */}
-        <div className="mt-7 flex flex-wrap gap-2">
+        <div className="mt-6 flex flex-wrap gap-2">
           {project.technologies.map((technology) => (
             <span
               key={technology}
-              className="
-                rounded-md
-                border border-border-primary
-                bg-bg-card
-                px-2.5 py-1
-                text-xs text-text-subtle
-              "
+              className="border border-border-primary bg-bg-card px-2.5 py-1 font-mono text-xs font-medium text-text-primary"
             >
               {technology}
             </span>
@@ -87,38 +88,28 @@ export const ProjectCard = ({
         </div>
 
         {/* Links */}
-        <div className="mt-8 flex flex-wrap gap-5">
+        <div className="mt-8 flex flex-wrap gap-4">
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noreferrer"
-            className="
-              inline-flex items-center gap-2
-              text-sm font-medium
-              text-text-primary
-              transition-colors
-              hover:text-brand-primary
-            "
+            className="btn-primary gap-2 px-5 py-2.5 text-xs"
           >
             View Project
-            <ArrowUpRight size={16} />
+            <ArrowUpRight size={15} />
           </a>
-          {project.githubUrl &&
+
+          {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="
-              inline-flex items-center gap-2
-              text-sm font-medium
-              text-text-muted
-              transition-colors
-              hover:text-brand-primary
-            "
+              className="btn-secondary gap-2 px-5 py-2.5 text-xs"
             >
-              <GitBranch size={16} />
+              <GitBranch size={15} />
               Source Code
-            </a>}
+            </a>
+          )}
         </div>
       </div>
     </motion.article>

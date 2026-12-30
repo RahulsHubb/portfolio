@@ -52,8 +52,8 @@ export const NAV_LINKS = [
   { label: "Work", href: "#work" },
   { label: "Approach", href: "#approach" },
   { label: "Experience", href: "#experience" },
+  { label: "Stack", href: "#stack" },
   { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
 ];
 
 export const CODE_LINES = [

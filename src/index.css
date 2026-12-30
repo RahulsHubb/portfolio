@@ -1,86 +1,209 @@
 @import "tailwindcss";
 
-@theme {
-  /* ================================
-     Portfolio Brand Colors
-     ================================ */
+/* ================================================================
+   Neo-Brutalist / Swiss Grid Theme Tokens
+   Light mode (default): Archival Swiss paper + Ink black + Vermilion
+   Dark mode ([data-theme="dark"]): Carbon black + Off-white + Vermilion
+   ================================================================ */
 
-  --color-brand-primary: #22d3ee;
-  --color-brand-secondary: #3b82f6;
-  --color-brand-success: #84cc16;
+:root {
+  --bg-primary: #f5f2eb;
+  --bg-secondary: #eae5da;
+  --bg-card: #ffffff;
+  --bg-elevated: #faf8f4;
 
-  /* ================================
-     Backgrounds
-     ================================ */
+  --text-primary: #0b0b0c;
+  --text-secondary: #27272a;
+  --text-muted: #52525b;
+  --text-subtle: #71717a;
 
-  --color-bg-primary: #070b14;
-  --color-bg-secondary: #0d1422;
-  --color-bg-card: #111a2a;
-  --color-bg-elevated: #162033;
+  --border-primary: #0b0b0c;
+  --border-secondary: #c9c3b6;
 
-  /* ================================
-     Text
-     ================================ */
+  --brand-primary: #ff4d1c;
+  --brand-secondary: #1d4ed8;
+  --brand-success: #16a34a;
+  --brand-ink: #0b0b0c;
 
-  --color-text-primary: #f8fafc;
-  --color-text-secondary: #cbd5e1;
-  --color-text-muted: #94a3b8;
-  --color-text-subtle: #64748b;
-
-  /* ================================
-     Borders
-     ================================ */
-
-  --color-border-primary: #1e293b;
-  --color-border-secondary: #334155;
-
-  /* ================================
-     Gradient
-     ================================ */
-
-  --background-image-brand-gradient: linear-gradient(
-    135deg,
-    #22d3ee 0%,
-    #3b82f6 100%
-  );
-
-  /* ================================
-     Effects
-     ================================ */
-
-  --color-glow-primary: rgb(34 211 238 / 0.12);
-  --color-glow-secondary: rgb(59 130 246 / 0.12);
+  --shadow-brutal: #0b0b0c;
+  --grid-line: rgba(11, 11, 12, 0.065);
 }
 
-/* ================================
-   Reusable Portfolio Utilities
-   ================================ */
+[data-theme="dark"] {
+  --bg-primary: #0c0c0e;
+  --bg-secondary: #131317;
+  --bg-card: #18181d;
+  --bg-elevated: #222229;
+
+  --text-primary: #f5f2eb;
+  --text-secondary: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-subtle: #787885;
+
+  --border-primary: #e6e2d8;
+  --border-secondary: #2e2e38;
+
+  --brand-primary: #ff5728;
+  --brand-secondary: #60a5fa;
+  --brand-success: #22c55e;
+  --brand-ink: #0b0b0c;
+
+  --shadow-brutal: #ff5728;
+  --grid-line: rgba(245, 242, 235, 0.06);
+}
+
+@theme {
+  /* Fonts */
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Semantic Colors (bound to runtime CSS variables) */
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-secondary: var(--brand-secondary);
+  --color-brand-success: var(--brand-success);
+  --color-brand-ink: var(--brand-ink);
+
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-bg-elevated: var(--bg-elevated);
+
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+
+  --color-border-primary: var(--border-primary);
+  --color-border-secondary: var(--border-secondary);
+
+  --color-shadow-brutal: var(--shadow-brutal);
+}
+
+/* ================================================================
+   Base Styles
+   ================================================================ */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  ::selection {
+    background-color: var(--brand-primary);
+    color: var(--brand-ink);
+  }
+}
+
+/* ================================================================
+   Swiss Grid & Neo-Brutalist Utilities
+   ================================================================ */
+
+@utility bg-swiss-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility brutal-shadow {
+  box-shadow: 4px 4px 0px 0px var(--shadow-brutal);
+}
+
+@utility brutal-shadow-sm {
+  box-shadow: 3px 3px 0px 0px var(--shadow-brutal);
+}
+
+@utility brutal-shadow-lg {
+  box-shadow: 6px 6px 0px 0px var(--shadow-brutal);
+}
 
 @utility portfolio-card {
-  @apply rounded-2xl border border-border-primary bg-bg-card;
+  @apply rounded-none border-2 border-border-primary bg-bg-card;
+  box-shadow: 4px 4px 0px 0px var(--shadow-brutal);
 }
 
 @utility portfolio-card-hover {
-  @apply transition-all duration-300 hover:border-brand-primary;
+  @apply transition-all duration-150;
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--shadow-brutal);
+  }
 }
 
 @utility btn-primary {
-  @apply inline-flex items-center justify-center rounded-xl
-    bg-brand-gradient
+  @apply inline-flex items-center justify-center rounded-none
+    border-2 border-border-primary
+    bg-brand-primary
     px-6 py-3.5
-    font-medium text-slate-950
-    transition-all duration-300
-    hover:-translate-y-0.5
-    hover:shadow-[0_0_30px_var(--color-glow-primary)];
+    font-display text-sm font-bold uppercase tracking-wider
+    text-brand-ink
+    transition-all duration-150;
+  box-shadow: 4px 4px 0px 0px var(--shadow-brutal);
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--shadow-brutal);
+  }
+
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px var(--shadow-brutal);
+  }
 }
 
 @utility btn-secondary {
-  @apply inline-flex items-center justify-center rounded-xl
-    border border-border-secondary
-    bg-transparent
+  @apply inline-flex items-center justify-center rounded-none
+    border-2 border-border-primary
+    bg-bg-card
     px-6 py-3.5
-    font-medium text-text-primary
-    transition-all duration-300
-    hover:border-brand-primary
-    hover:bg-bg-card;
+    font-display text-sm font-bold uppercase tracking-wider
+    text-text-primary
+    transition-all duration-150;
+  box-shadow: 4px 4px 0px 0px var(--shadow-brutal);
+
+  &:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0px 0px var(--shadow-brutal);
+    background-color: var(--bg-elevated);
+  }
+
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px var(--shadow-brutal);
+  }
+}
+
+@utility swiss-kicker {
+  @apply inline-flex items-center gap-2.5
+    font-mono text-xs font-semibold uppercase tracking-[0.18em]
+    text-text-primary;
+}
+
+@utility swiss-tag {
+  @apply inline-flex items-center rounded-none
+    border border-border-primary
+    bg-bg-secondary
+    px-2.5 py-1
+    font-mono text-xs font-medium
+    text-text-primary
+    transition-colors duration-150;
 }
