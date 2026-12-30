@@ -1,277 +1,190 @@
-# Rahul Dewal — Personal Portfolio
+# Rahul Dewal — Frontend Engineer Portfolio
 
-A modern, responsive developer portfolio built to showcase my experience,
-featured work, engineering approach, technical toolkit, and professional journey.
+A responsive developer portfolio built with **React 19**, **TypeScript**, **Vite**, and **Tailwind CSS v4**, featuring a **Neo-Brutalist / Swiss Grid** design system with persistent **Light & Dark mode** support.
 
-🔗 **Live Portfolio:** https://rahuldewalportfolio.netlify.app/
-
----
-
-## 📸 Preview
-
-### Home / Hero
-
-![Portfolio Hero](/og-image.png)
-
-### Featured Work
-
-![Featured Work](./screenshots/featured-work.png)
-
-### Engineering Approach
-
-![Engineering Approach](./screenshots/engineering-approach.png)
-
-### Experience
-
-![Experience](./screenshots/experience.png)
-
-### Engineering Toolkit
-
-![Engineering Toolkit](./screenshots/engineering-toolkit.png)
-
-### About
-
-![About](./screenshots/about.png)
-
-### Contact / CTA
-
-![Contact CTA](./screenshots/contact.png)
+**Live Portfolio:** https://rahuldewalportfolio.netlify.app/
 
 ---
 
-## 👨‍💻 About
+## Preview
 
-I'm **Rahul Dewal**, a Frontend / React Developer focused on building
-scalable, maintainable, and user-friendly web applications.
-
-My primary expertise is in:
-
-- React
-- JavaScript
-- TypeScript
-- Redux
-- Responsive UI development
-- Component architecture
-- REST API integration
-
-I'm also expanding my expertise toward **full-stack JavaScript development**
-with a focus on the MERN ecosystem.
-
-This portfolio is designed to demonstrate not only the technologies I use,
-but also how I approach frontend engineering, product requirements,
-architecture, maintainability, and user experience.
+![Portfolio Preview](./public/og-image.png)
 
 ---
 
-## 🎯 Purpose of This Portfolio
+## About
 
-This website serves as my professional developer portfolio and is designed
-to give recruiters, hiring managers, and other developers a quick overview of:
+I'm **Rahul Dewal**, a Frontend Engineer with **5+ years of experience** building scalable, production-grade React applications, multi-role dashboards, and reusable UI systems.
 
-- My professional experience
-- The type of applications I build
-- Selected production projects
-- My engineering approach
-- My technical toolkit
-- My career direction
-- Ways to connect with me
+Core focus areas:
 
-Rather than being only a collection of projects, the portfolio is structured
-around **how I think and build software**.
+- **React & TypeScript** — scalable component architecture and maintainable frontends
+- **State & Data Workflows** — Redux, REST APIs, WebSocket real-time features, and complex forms
+- **UI Systems** — Tailwind CSS, Material UI (MUI), responsive layouts, and performance optimization
+- **Full-Stack Direction** — expanding deeper into Node.js, backend systems, and end-to-end architecture
 
 ---
 
-## ✨ Features
+## Featured Projects
 
-### 🏠 Single-Page Portfolio Experience
+### 1. PMP LMS — Learning Management Platform
+- **Live:** https://pmponline.co.in
+- **Stack:** `React` `TypeScript` `Redux` `MUI` `REST APIs` `AWS S3`
+- **Highlights:**
+  - Multi-role LMS serving Super Admins, School Admins, Teachers, and Students
+  - Dynamic Question Paper Generator, MLP assignments, and student progress tracking
+  - Chapter video completion tracking and teacher-triggered workflows
+  - Reporting and document export workflows
 
-The homepage is structured as a complete professional journey:
+### 2. HeartWise — Education Platform
+- **Live:** https://weareheartwise.in/
+- **Stack:** `React` `Tailwind CSS` `JavaScript` `REST APIs`
+- **Highlights:**
+  - Responsive education-focused interfaces and structured learning content
+  - Reusable React components and modular UI sections
+  - Performance-focused frontend implementation
 
-1. Hero
-2. Quick Proof
-3. What I Build
-4. Featured Work
-5. Engineering Approach
-6. Experience & Growth
-7. Engineering Toolkit
-8. About
-9. CTA / Contact
-10. Footer
-
----
-
-### ⚡ Modern Frontend
-
-- React-based component architecture
-- Vite-powered development and production builds
-- Tailwind CSS for styling
-- Reusable theme-based design system
-- Responsive layouts
-- Mobile-first approach
-
----
-
-### ✨ Animations & Interactions
-
-Framer Motion is used for subtle interactions and animations including:
-
-- Section reveal animations
-- Element entrance animations
-- Hover interactions
-- Floating UI elements
-- Mobile navigation transitions
-- Scroll-based animations
-
-Animations are intentionally kept subtle so they enhance the experience
-without distracting from the content.
+### 3. Viliyo — Virtual Training & Collaboration Platform
+- **Live:** https://www.viliyo.com/
+- **Stack:** `React` `TypeScript` `Redux` `MUI` `REST APIs` `WebSocket`
+- **Highlights:**
+  - Interactive Case Study, Group Discussion, and Assignment workflows
+  - Real-time video calling and live chat powered by WebSockets
+  - Calendar-based meeting scheduling and exportable reports
 
 ---
 
-### 📱 Responsive Design
+## Page Sections
 
-The portfolio is designed to work across:
-
-- Desktop
-- Laptop
-- Tablet
-- Mobile
-
-The layout, navigation, typography, cards, buttons, and content spacing
-adapt according to the available screen size.
-
----
-
-### 💼 Featured Projects
-
-The Featured Work section highlights selected projects and focuses on:
-
-- The problem being solved
-- Technologies used
-- My contribution
-- Important technical decisions
-- Project outcomes
-- Live project / repository links where available
+1. **Navbar** — Sticky bordered navigation bar, resume download, and Light/Dark theme toggle
+2. **Hero** — Swiss grid backdrop, display headline, experience metrics, and `developer.ts` specimen card
+3. **Quick Proof (`01`)** — Key metrics and core technology strip
+4. **What I Build (`02`)** — Core frontend engineering capabilities
+5. **Featured Work (`03`)** — Browser-framed case studies with highlights and live links
+6. **Engineering Approach (`04`)** — Modular 2x2 grid covering architecture and maintainability principles
+7. **Experience & Growth (`05`)** — Career timeline across PM Publishers, AHOM Technologies, and Webtech Age
+8. **Engineering Toolkit (`06`)** — Categorized frontend, state, tooling, and engineering stack
+9. **About (`07`)** — Engineering mindset, current focus dossier, and working principles
+10. **CTA / Contact** — Direct email, phone, and availability banner
+11. **Footer** — Social links and back-to-top anchor
 
 ---
 
-### 🧠 Engineering Approach
+## Design System (Neo-Brutalist / Swiss Grid)
 
-The portfolio also communicates how I approach development rather than
-only listing technologies.
+Built with runtime CSS custom properties in [`src/index.css`](./src/index.css) and managed via [`ThemeContext`](./src/context/ThemeContext.tsx) with `localStorage` persistence and a zero-flash inline init script in [`index.html`](./index.html).
 
-Key areas include:
+| Token | Light Mode (Default) | Dark Mode (`[data-theme="dark"]`) |
+|---|---|---|
+| **Primary Background** | `#F5F2EB` (Archival Paper) | `#0C0C0E` (Carbon Black) |
+| **Secondary Background** | `#EAE5DA` | `#131317` |
+| **Card Surface** | `#FFFFFF` | `#18181D` |
+| **Primary Text** | `#0B0B0C` (Ink Black) | `#F5F2EB` (Off-White) |
+| **Primary Border** | `#0B0B0C` | `#E6E2D8` |
+| **Brand Accent** | `#FF4D1C` (Swiss Vermilion) | `#FF5728` |
+| **Offset Shadow** | `#0B0B0C` | `#FF5728` |
 
-- Understanding requirements
-- Component architecture
-- Reusability
-- Maintainability
-- API integration
-- Performance
-- Responsive UX
-- Iterative improvement
+### Typography
+- **Display / Headings:** `Space Grotesk`
+- **Body:** `Inter`
+- **Code / Indices / Tags:** `JetBrains Mono`
 
----
-
-### 📄 Resume
-
-A downloadable resume is available directly from the portfolio.
-
----
-
-### 📬 Contact
-
-The final CTA section provides an easy way to get in touch regarding:
-
-- Frontend opportunities
-- React development
-- Software engineering roles
-- Interesting product ideas
-- Collaboration
+### Visual Language
+- Sharp `0px` corners with high-contrast `2px` borders
+- Hard offset brutalist shadows with tactile hover translation
+- Architectural `48px` Swiss coordinate grid (`bg-swiss-grid`) on primary sections
+- Sequential monospaced section kickers (`01 //` through `07 //`)
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Technology | Purpose |
 |---|---|
-| **React** | UI development |
+| **React 19** | Component-based UI |
 | **TypeScript** | Type-safe development |
-| **Tailwind CSS** | Styling and responsive design |
-| **Framer Motion** | Animations and interactions |
-| **Lucide React** | Interface icons |
-| **React Router** | Application routing |
-| **Vite** | Development and production build tooling |
-| **Git** | Version control |
-| **GitHub** | Source code management |
+| **Tailwind CSS v4** | Utility-first styling and CSS variable theme tokens |
+| **Vite 8** | Fast dev server and production bundler |
+| **Framer Motion** | Entrance and scroll-triggered animations |
+| **Lucide React** | Crisp line icons |
+| **React Router v7** | Client-side routing setup |
 
 ---
 
-## 🎨 Design System
-
-The portfolio uses a dark, engineering-focused visual system.
-
-### Brand Colors
-
-- **Primary:** Cyan
-- **Secondary:** Blue
-- **Success:** Lime / Green
-
-### UI Direction
-
-- Dark backgrounds
-- Subtle borders
-- Soft ambient gradients
-- Minimal glass effects
-- Rounded cards
-- Monospace elements for technical context
-- Cyan/blue accent interactions
-
-The goal is to create a visual identity that feels like a **modern software
-engineering portfolio** rather than a generic template.
-
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```text
 portfolio/
-│
 ├── public/
 │   ├── Rahul_Dewal_Resume5Years.pdf
-│   └── ...
-│
+│   ├── og-image.png
+│   ├── favicon.png
+│   ├── apple-touch-icon.png
+│   └── projects/
+│       ├── lms.webp
+│       ├── heartWise.webp
+│       ├── viliyo.webp
+│       ├── shopEasy.webp
+│       └── portfolio.webp
 ├── src/
-│   ├── assets/
-│   │
 │   ├── components/
-│   │   ├── Navbar/
-│   │   ├── Hero/
-│   │   ├── QuickProof/
-│   │   ├── WhatIBuild/
-│   │   ├── FeaturedWork/
-│   │   ├── EngineeringApproach/
-│   │   ├── Experience/
-│   │   ├── EngineeringToolkit/
-│   │   ├── About/
-│   │   ├── CTA/
-│   │   └── Footer/
-│   │
+│   │   ├── common/
+│   │   │   ├── CTA.tsx
+│   │   │   ├── Footer.tsx
+│   │   │   ├── Navbar.tsx
+│   │   │   └── ProjectCard.tsx
+│   │   ├── home/
+│   │   │   ├── EngineeringApproach.tsx
+│   │   │   ├── EngineeringToolkit.tsx
+│   │   │   ├── Experience.tsx
+│   │   │   ├── FeaturedWork.tsx
+│   │   │   ├── Hero.tsx
+│   │   │   ├── QuickProof.tsx
+│   │   │   └── WhatIBuild.tsx
+│   │   └── sections/
+│   │       ├── About.tsx
+│   │       └── Contact.tsx
+│   ├── context/
+│   │   └── ThemeContext.tsx
+│   ├── data/
+│   │   └── projects.ts
 │   ├── pages/
-│   │
+│   │   └── Home.tsx
+│   ├── types/
+│   │   └── projectTypes.tsx
 │   ├── App.tsx
-│   ├── main.tsx
-│   └── index.css
-│
-├── screenshots/
-│   ├── hero.png
-│   ├── featured-work.png
-│   ├── engineering-approach.png
-│   ├── experience.png
-│   ├── engineering-toolkit.png
-│   ├── about.png
-│   └── contact.png
-│
+│   ├── index.css
+│   └── main.tsx
+├── index.html
 ├── package.json
-├── vite.config.ts
 ├── tsconfig.json
+├── vite.config.ts
 └── README.md
+```
+
+---
+
+## Getting Started
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start local development server
+npm run dev
+
+# 3. Type-check and build for production
+npm run build
+
+# 4. Preview production build locally
+npm run preview
+```
+
+---
+
+## Connect
+
+- **Portfolio:** https://rahuldewalportfolio.netlify.app/
+- **GitHub:** https://github.com/rahulshubb
+- **LinkedIn:** https://in.linkedin.com/in/rahuldewal33
+- **Email:** dewalsuccess@gmail.com

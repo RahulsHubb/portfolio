@@ -319,7 +319,7 @@ export const PROJECTS = [
     category: "Learning Management Platform",
     description:
       "A multi-role LMS serving Super Admins, School Admins, Teachers, and Students with learning, assessment, assignment, reporting, and content-management workflows.",
-    image: "/projects/lms.png",
+    image: "/projects/lms.webp",
     technologies: [
       "React",
       "TypeScript",
@@ -344,7 +344,7 @@ export const PROJECTS = [
     category: "Education Platform",
     description:
       "A modern education platform focused on delivering structured learning content through responsive interfaces, reusable components, and a clean user experience.",
-    image: "/projects/heartWise.png",
+    image: "/projects/heartWise.webp",
     technologies: [
       "React",
       "Tailwind CSS",
@@ -366,7 +366,7 @@ export const PROJECTS = [
     category: "Virtual Training & Collaboration Platform",
     description:
       "A virtual training platform with interactive learning workflows, case studies, group discussions, assignments, video calling, live chat, and real-time collaboration features.",
-    image: "/projects/viliyo.png",
+    image: "/projects/viliyo.webp",
     technologies: [
       "React",
       "TypeScript",
